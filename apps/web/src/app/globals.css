@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --nexora-charcoal: #171b1a;
+  --nexora-ivory: #f5f3ee;
+  --nexora-teal: #168875;
+  --nexora-sand: #d8b989;
+
+  --nexora-bg: #f5f3ee;
+  --nexora-surface: #faf8f4;
+  --nexora-surface-muted: #ece8df;
+  --nexora-fg: #171b1a;
+  --nexora-fg-muted: #525b58;
+  --nexora-border: rgba(23, 27, 26, 0.12);
+  --nexora-border-strong: rgba(23, 27, 26, 0.24);
+
+  --nexora-accent: #127060;
+  --nexora-accent-hover: #0f6657;
+  --nexora-accent-fg: #f5f3ee;
+  --nexora-accent-ink: #116b5c;
+  --nexora-accent-soft: rgba(22, 136, 117, 0.1);
+  --nexora-accent-border: rgba(17, 107, 92, 0.32);
+
+  --nexora-sand-ink: #6a4d22;
+  --nexora-sand-soft: rgba(216, 185, 137, 0.22);
+  --nexora-sand-border: rgba(216, 185, 137, 0.55);
+}
+
+:root.dark {
+  --nexora-bg: #171b1a;
+  --nexora-surface: #1e2422;
+  --nexora-surface-muted: #262d2a;
+  --nexora-fg: #f5f3ee;
+  --nexora-fg-muted: #a6afac;
+  --nexora-border: rgba(245, 243, 238, 0.11);
+  --nexora-border-strong: rgba(245, 243, 238, 0.24);
+
+  --nexora-accent: #127060;
+  --nexora-accent-hover: #0f6657;
+  --nexora-accent-fg: #f5f3ee;
+  --nexora-accent-ink: #2bb59e;
+  --nexora-accent-soft: rgba(22, 136, 117, 0.18);
+  --nexora-accent-border: rgba(43, 181, 158, 0.42);
+
+  --nexora-sand-ink: #d8b989;
+  --nexora-sand-soft: rgba(216, 185, 137, 0.14);
+  --nexora-sand-border: rgba(216, 185, 137, 0.36);
+}
+
+@theme inline {
+  --font-sans: var(--font-sans-ui), system-ui, -apple-system, sans-serif;
+  --font-serif: var(--font-display-serif), Georgia, serif;
+  --font-mono: var(--font-mono-code), ui-monospace, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--nexora-bg);
+  color: var(--nexora-fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: var(--nexora-accent);
+  color: var(--nexora-accent-fg);
+}

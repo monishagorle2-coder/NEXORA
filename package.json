@@ -1,0 +1,26 @@
+{
+  "name": "nexora",
+  "version": "0.1.0",
+  "private": true,
+  "description": "NEXORA — Intelligent Commerce & Inventory Ecosystem (M1 Foundation)",
+  "engines": {
+    "node": ">=22.0.0",
+    "npm": ">=10.0.0"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:api": "npm run dev --workspace=@nexora/api",
+    "dev:web": "npm run dev --workspace=@nexora/web",
+    "build": "npm run db:generate && npm run build --workspace=@nexora/db && npm run build --workspace=@nexora/api && npm run build --workspace=@nexora/web",
+    "typecheck": "npm run build --workspace=@nexora/db && npm run typecheck --workspace=@nexora/api && npm run typecheck --workspace=@nexora/web",
+    "lint": "npm run lint --workspace=@nexora/web",
+    "test": "npm run build --workspace=@nexora/db && npm run test --workspaces --if-present",
+    "db:generate": "npm run generate --workspace=@nexora/db",
+    "db:validate": "npm run validate --workspace=@nexora/db",
+    "db:migrate": "npm run migrate --workspace=@nexora/db",
+    "db:migrate:dev": "npm run migrate:dev --workspace=@nexora/db"
+  }
+}

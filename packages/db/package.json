@@ -1,0 +1,29 @@
+{
+  "name": "@nexora/db",
+  "version": "0.1.0",
+  "private": true,
+  "type": "commonjs",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "generate": "node --env-file-if-exists=.env --env-file-if-exists=../../.env ./scripts/prisma-cli.cjs generate",
+    "validate": "node --env-file-if-exists=.env --env-file-if-exists=../../.env ./scripts/prisma-cli.cjs validate",
+    "migrate": "node --env-file-if-exists=.env --env-file-if-exists=../../.env ./scripts/prisma-cli.cjs migrate deploy",
+    "migrate:dev": "node --env-file-if-exists=.env --env-file-if-exists=../../.env ./scripts/prisma-cli.cjs migrate dev",
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@prisma/client": "6.19.3"
+  },
+  "devDependencies": {
+    "prisma": "6.19.3",
+    "typescript": "5.9.3"
+  }
+}
