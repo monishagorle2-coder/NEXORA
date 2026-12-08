@@ -94,3 +94,15 @@ export function CardContent({
     </div>
   );
 }
+
+export function CardFooter({
+  className,
+  children,
+  ...props
+}: HTMLAttributes<HTMLDivElement> & { children: ReactNode }) {
+  return (
+    <div className={cn('p-6 pt-0', className)} {...props}>
+      {children}
+    </div>
+  );
+}

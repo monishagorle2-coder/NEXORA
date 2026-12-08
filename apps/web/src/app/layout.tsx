@@ -1,6 +1,9 @@
 import type { Metadata } from 'next';
 import { JetBrains_Mono, Newsreader, Plus_Jakarta_Sans } from 'next/font/google';
 import type { ReactNode } from 'react';
+import { AuthProvider } from '@/components/AuthProvider';
+import { SiteFooter } from '@/components/SiteFooter';
+import { SiteHeader } from '@/components/SiteHeader';
 import { ThemeProvider } from '@/components/ThemeProvider';
 import { THEME_INIT_SCRIPT } from '@/lib/theme';
 import './globals.css';
@@ -25,9 +28,9 @@ const monoCode = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: 'NEXORA — Intelligent Commerce & Inventory Ecosystem',
+  title: 'NEXORA — Studio Hardware & Desk Ecosystem',
   description:
-    'NEXORA M1 Foundation: editorial commerce interface, Express API, and Neon PostgreSQL.',
+    'Curated mechanical keyboards, studio acoustics, and machined desk hardware powered by atomic inventory reservation.',
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
@@ -40,8 +43,14 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
-      <body className="min-h-screen bg-[var(--nexora-bg)] text-[var(--nexora-fg)] transition-colors duration-200">
-        <ThemeProvider>{children}</ThemeProvider>
+      <body className="min-h-screen flex flex-col bg-[var(--nexora-bg)] text-[var(--nexora-fg)] transition-colors duration-200">
+        <ThemeProvider>
+          <AuthProvider>
+            <SiteHeader />
+            <div className="flex-1 flex flex-col">{children}</div>
+            <SiteFooter />
+          </AuthProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

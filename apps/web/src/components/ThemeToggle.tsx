@@ -21,8 +21,8 @@ export function ThemeToggle({ className }: { className?: string }) {
       aria-pressed={isDark}
       className={cn(
         'inline-flex items-center gap-2 rounded-full border border-[var(--nexora-border-strong)]',
-        'bg-[var(--nexora-surface)] px-3.5 py-1.5 text-xs font-medium tracking-wide',
-        'text-[var(--nexora-fg)] transition-colors duration-200',
+        'bg-[var(--nexora-surface)] px-2.5 sm:px-3.5 py-1.5 text-xs font-medium tracking-wide',
+        'text-[var(--nexora-fg)] transition-colors duration-200 shrink-0',
         'hover:border-[var(--nexora-accent-ink)] hover:text-[var(--nexora-accent-ink)]',
         'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--nexora-accent-ink)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--nexora-bg)]',
         className
@@ -56,7 +56,7 @@ export function ThemeToggle({ className }: { className?: string }) {
           />
         </svg>
       </span>
-      <span className="font-mono uppercase">
+      <span className="hidden sm:inline font-mono uppercase">
         <span className="inline dark:hidden">Light</span>
         <span className="hidden dark:inline">Dark</span>
       </span>
