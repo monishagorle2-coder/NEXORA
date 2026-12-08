@@ -7,6 +7,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Input, Select } from '@/components/ui/Input';
 import { slugifyInput } from '@/lib/admin-order-rules';
 import { ApiClientError, apiClient } from '@/lib/api-client';
+import { isValidProductImageUrl } from '@/lib/image-url';
 import type {
   AdminProductStatus,
   PublicCategoryView,
@@ -198,13 +199,12 @@ export default function AdminProductsPage() {
     }
 
     const trimmedImageUrl = imageUrl.trim();
-    if (trimmedImageUrl) {
-      try {
-        new URL(trimmedImageUrl);
-      } catch {
-        setProdFeedback({ kind: 'err', text: 'Image URL must be a valid full URL.' });
-        return;
-      }
+    if (trimmedImageUrl && !isValidProductImageUrl(trimmedImageUrl)) {
+      setProdFeedback({
+        kind: 'err',
+        text: 'Image URL must be a valid http(s) URL or a safe /images/... path.',
+      });
+      return;
     }
 
     setCreatingProduct(true);
@@ -558,10 +558,10 @@ export default function AdminProductsPage() {
                 </label>
                 <Input
                   id="prod-image"
-                  type="url"
+                  type="text"
                   value={imageUrl}
                   onChange={(e) => setImageUrl(e.target.value)}
-                  placeholder="https://images.nexora.example/products/k3.jpg"
+                  placeholder="/images/products/k1-keyboard.png"
                 />
               </div>
 

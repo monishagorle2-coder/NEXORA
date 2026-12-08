@@ -12,10 +12,10 @@
     }
   },
   "scripts": {
-    "generate": "node --env-file-if-exists=.env --env-file-if-exists=../../.env ./scripts/prisma-cli.cjs generate",
-    "validate": "node --env-file-if-exists=.env --env-file-if-exists=../../.env ./scripts/prisma-cli.cjs validate",
-    "migrate": "node --env-file-if-exists=.env --env-file-if-exists=../../.env ./scripts/prisma-cli.cjs migrate deploy",
-    "migrate:dev": "node --env-file-if-exists=.env --env-file-if-exists=../../.env ./scripts/prisma-cli.cjs migrate dev",
+    "generate": "node --env-file-if-exists=../../.env --env-file-if-exists=.env ./scripts/prisma-cli.cjs generate",
+    "validate": "node --env-file-if-exists=../../.env --env-file-if-exists=.env ./scripts/prisma-cli.cjs validate",
+    "migrate": "node --env-file-if-exists=../../.env --env-file-if-exists=.env ./scripts/prisma-cli.cjs migrate deploy",
+    "migrate:dev": "node --env-file-if-exists=../../.env --env-file-if-exists=.env ./scripts/prisma-cli.cjs migrate dev",
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run"

@@ -7,6 +7,7 @@ import {
 import { z } from 'zod';
 import { AppError } from '../middleware/errorHandler';
 import { decimalToMinorUnits, minorUnitsToDecimalString } from '../utils/money';
+import { productImageUrlSchema } from '../utils/imageUrl';
 import { rethrowMappedDbError } from './dbErrors';
 import { releaseReservationInTx } from './inventoryReservation.service';
 
@@ -22,7 +23,7 @@ const createCategorySchema = z.object({
 });
 
 const productImageInputSchema = z.object({
-  imageUrl: z.string().trim().url().max(2048),
+  imageUrl: productImageUrlSchema,
   altText: z.string().trim().max(255).nullable().optional(),
   sortOrder: z.number().int().min(0).max(1000).optional(),
 });
